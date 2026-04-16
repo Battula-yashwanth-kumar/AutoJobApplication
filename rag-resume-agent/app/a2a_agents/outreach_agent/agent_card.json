@@ -1,0 +1,31 @@
+{
+    "id": "outreach-agent",
+    "name": "LinkedIn Outreach Agent",
+    "description": "Finds recruiters at companies and sends connection requests or referral messages",
+    "url": "http://localhost:5004",
+    "version": "1.0.0",
+    "skills": [
+        {
+            "id": "find_recruiters",
+            "name": "Find Company Recruiters",
+            "description": "Locate HR and recruitment personnel for a specific company",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        },
+        {
+            "id": "outreach_request",
+            "name": "Send Outreach",
+            "description": "Send a personalized connection request",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        }
+    ]
+}

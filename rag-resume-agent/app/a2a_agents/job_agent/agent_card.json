@@ -1,0 +1,31 @@
+{
+    "id": "job-finder-agent",
+    "name": "Job Finder Agent",
+    "description": "Searches for jobs and manages the job database via MCP tools",
+    "url": "http://localhost:5002",
+    "version": "1.0.0",
+    "skills": [
+        {
+            "id": "search_jobs",
+            "name": "Search Jobs",
+            "description": "Fetch new jobs from LinkedIn",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        },
+        {
+            "id": "get_saved_jobs",
+            "name": "List Saved Jobs",
+            "description": "Retrieve jobs already saved in the database",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        }
+    ]
+}

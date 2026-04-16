@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: rag_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./service-account.json:/app/service-account.json   # ✅ IMPORTANT
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: jobs_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data

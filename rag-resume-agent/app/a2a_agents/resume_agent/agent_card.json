@@ -1,0 +1,31 @@
+{
+    "id": "resume-analyst-agent",
+    "name": "Resume Analyst Agent",
+    "description": "Analyzes resumes and matches them against job description",
+    "url": "http://localhost:5003",
+    "version": "1.0.0",
+    "skills": [
+        {
+            "id": "match_job_with_resume",
+            "name": "Match Job with Resume",
+            "description": "Score a job description against the stored resume",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        },
+        {
+            "id": "get_resume_context",
+            "name": "Get Resume Context",
+            "description": "Retrieves relevant resume sections for a query",
+            "inputModes": [
+                "text"
+            ],
+            "outputModes": [
+                "text"
+            ]
+        }
+    ]
+}

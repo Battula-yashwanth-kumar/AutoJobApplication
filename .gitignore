@@ -1,0 +1,27 @@
+# Node / Web dependencies
+node_modules/
+dist/
+build/
+
+# Python virtual environments & caches
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Environment Variables & Secrets
+.env
+.env.*
+credentials.json
+token.json
+service-account.json
+
+# Databases & local state
+postgres_data/
+temp/
+tmep/
+
+# Editor / OS files
+.DS_Store
+.vscode/
+.idea/
