@@ -6,6 +6,8 @@ from .agent import handle_task
 
 app = FastAPI(title="LinkedIn Outreach A2A Agent")
 
+print("[OutreachAgent] A2A server ready on :5004")
+
 # Discovery
 @app.get("/.well-known/agent.json")
 def get_card():
@@ -19,8 +21,10 @@ async def receive_task(request: Request):
     message = body.get("message", {}).get("parts", [{}])[0].get("text", "")
     task_id = body.get("id", "outreach-1")
     
+    print(f"[OutreachAgent] Task received → {message[:120]}")
     result = await handle_task(message)
-    
+    print(f"[OutreachAgent] Task result  → {result[:120]}")
+
     return JSONResponse({
         "id": task_id,
         "status": "completed",

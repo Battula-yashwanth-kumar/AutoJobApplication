@@ -10,11 +10,57 @@ interface Job {
   company: string;
   score: number;
   status: string;
+  platform?: string;
+  apply_url?: string;
+  easy_apply?: boolean;
   query?: string;
   matching_skills?: string;
   missing_skills?: string;
   summary?: string;
   created_at?: string;
+}
+
+// Short label for platform badges
+const PLATFORM_LABEL: Record<string, string> = {
+  linkedin:      'LinkedIn',
+  linkedin_post: 'LI Post',
+  indeed:        'Indeed',
+  naukri:        'Naukri',
+  freshersworld: 'Freshers',
+  adzuna:        'Adzuna',
+  hirist:        'Hirist',
+  wellfound:     'Wellfound',
+  cutshort:      'Cutshort',
+  foundit:       'Foundit',
+  shine:         'Shine',
+  internshala:   'Internshala',
+  apna:          'Apna',
+  timesjobs:     'TimesJobs',
+  remoteok:      'RemoteOK',
+  remotive:      'Remotive',
+  weworkremotely:'WeRemote',
+  noDesk:        'NoDesk',
+};
+
+const PLATFORM_COLOR: Record<string, string> = {
+  linkedin:      'text-blue-400  bg-blue-500/10  border-blue-500/20',
+  indeed:        'text-orange-400 bg-orange-500/10 border-orange-500/20',
+  naukri:        'text-purple-400 bg-purple-500/10 border-purple-500/20',
+  adzuna:        'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+  hirist:        'text-cyan-400  bg-cyan-500/10  border-cyan-500/20',
+  wellfound:     'text-amber-400 bg-amber-500/10 border-amber-500/20',
+  freshersworld: 'text-pink-400  bg-pink-500/10  border-pink-500/20',
+};
+
+function PlatformBadge({ platform }: { platform?: string }) {
+  if (!platform) return null;
+  const label = PLATFORM_LABEL[platform] || platform.charAt(0).toUpperCase() + platform.slice(1);
+  const color = PLATFORM_COLOR[platform] || 'text-slate-400 bg-white/5 border-white/10';
+  return (
+    <span className={`text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${color}`}>
+      {label}
+    </span>
+  );
 }
 
 interface Props {
@@ -141,8 +187,16 @@ export default function JobTable({ jobs, onRefresh }: Props) {
               </div>
 
               {/* Title */}
-              <div>
-                <div className="text-sm font-semibold text-white/90 truncate pr-4">{job.title}</div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <div className="text-sm font-semibold text-white/90 truncate">{job.title}</div>
+                  <PlatformBadge platform={job.platform} />
+                  {job.easy_apply && (
+                    <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-500/10 border-emerald-500/20">
+                      Easy Apply
+                    </span>
+                  )}
+                </div>
                 {job.query && <div className="text-[10px] text-slate-500 mt-0.5">{job.query}</div>}
               </div>
 
@@ -182,13 +236,13 @@ export default function JobTable({ jobs, onRefresh }: Props) {
               {/* Actions */}
               <div className="flex justify-end">
                 <a
-                  href={job.link}
+                  href={job.apply_url || job.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-cyan-400 hover:text-white bg-cyan-500/10 hover:bg-cyan-500/20 px-3 py-1.5 rounded-lg transition-all"
                 >
-                  View <ExternalLink size={10} />
+                  {job.easy_apply ? 'Apply' : 'View'} <ExternalLink size={10} />
                 </a>
                 <button
                   onClick={(e) => {

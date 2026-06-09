@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from langchain_google_vertexai import ChatVertexAI
 
 def get_llm():

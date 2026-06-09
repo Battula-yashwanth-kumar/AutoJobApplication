@@ -1,10 +1,13 @@
-import { LayoutDashboard, MessageSquare, Briefcase, Settings } from 'lucide-react';
+import { LayoutDashboard, MessageSquare, Briefcase, Settings, ClipboardList, Zap } from 'lucide-react';
+import NotificationBell from './NotificationBell';
 
 const NAV = [
-  { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
-  { icon: Briefcase,       label: 'Jobs',      id: 'jobs' },
-  { icon: MessageSquare,   label: 'Chat',      id: 'chat' },
-  { icon: Settings,        label: 'Settings',  id: 'settings' },
+  { icon: LayoutDashboard, label: 'Dashboard',    id: 'dashboard' },
+  { icon: Briefcase,       label: 'Jobs',          id: 'jobs' },
+  { icon: ClipboardList,   label: 'Applications',  id: 'applications' },
+  { icon: Zap,             label: 'Apply Control', id: 'apply' },
+  { icon: MessageSquare,   label: 'Chat',          id: 'chat' },
+  { icon: Settings,        label: 'Settings',      id: 'settings' },
 ];
 
 interface Props { active: string; onNav: (id: string) => void; }
@@ -32,8 +35,9 @@ export default function Sidebar({ active, onNav }: Props) {
         </button>
       ))}
 
-      {/* Bottom spacer + avatar placeholder */}
-      <div className="mt-auto">
+      {/* Bottom spacer + notification bell + avatar */}
+      <div className="mt-auto flex flex-col items-center gap-3">
+        <NotificationBell />
         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 border border-white/10" />
       </div>
     </aside>

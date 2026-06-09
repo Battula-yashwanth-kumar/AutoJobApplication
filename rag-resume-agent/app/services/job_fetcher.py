@@ -1,50 +1,18 @@
+# job_fetcher.py — bridges job_pipeline.py to the multi-platform scraper registry
+import asyncio
 import os
-from apify_client import ApifyClient
+from app.scrapers.registry import run_all_scrapers
 
 
-def fetch_jobs(queries=None,locations=None):
-    client = ApifyClient(os.getenv("APIFY_API_TOKEN"))
-
+def fetch_jobs(queries=None, locations=None) -> list[dict]:
+    """
+    Drop-in replacement for the old Apify-only fetch_jobs().
+    Runs all 19 scrapers concurrently and returns deduplicated job dicts.
+    job_pipeline.py calls this unchanged — no edits needed there.
+    """
     if not queries:
-       queries = os.getenv("JOB_QUERIES", "").split(",")
-    if  not locations:
-       locations = [os.getenv("JOB_LOCATION", "India")]
-    max_jobs = int(os.getenv("MAX_JOBS", 11))
+        queries = [q.strip() for q in os.getenv("JOB_QUERIES", "").split(",") if q.strip()]
+    if not locations:
+        locations = [os.getenv("JOB_LOCATION", "India")]
 
-    all_jobs = []
-
-    for query in queries:
-        for location in locations:
-            query = query.strip()
-
-            print(f"Fetching jobs for: {query}")
-
-            run_input = {
-    "job_title": query,
-    "location": location,
-    "jobs_entries": max_jobs,
-    "company_names": [],
-    "experience_level": "2",
-    "job_type": "F",
-    "work_schedule": "1",
-    "job_post_time": "",
-    "start_jobs": 0,
-       }
-
-        # ✅ Correct actor
-            run = client.actor("JkfTWxtpgfvcRQn3p").call(run_input=run_input)
-
-            dataset = client.dataset(run["defaultDatasetId"])
-
-            for item in dataset.iterate_items():
-                  print(item)  # debug
-
-                  all_jobs.append({
-                "title": item.get("title") or item.get("job_title"),
-                "company": item.get("company") or item.get("company_name"),
-                "description": item.get("description") or item.get("job_description") or  " ",
-                "link": item.get("url") or item.get("job_link") or item.get("job_url"),
-                "query": query
-                })
-
-    return all_jobs
+    return asyncio.run(run_all_scrapers(queries, locations))

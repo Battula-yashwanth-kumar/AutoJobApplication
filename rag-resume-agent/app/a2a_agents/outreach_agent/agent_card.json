@@ -1,31 +1,16 @@
 {
     "id": "outreach-agent",
     "name": "LinkedIn Outreach Agent",
-    "description": "Finds recruiters at companies and sends connection requests or referral messages",
+    "description": "Queues LinkedIn outreach tasks for a company: finds employees, sends connection requests to new contacts, and sends referral messages to existing connections. Lightweight — actual browser automation runs in a separate worker.",
     "url": "http://localhost:5004",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "skills": [
         {
-            "id": "find_recruiters",
-            "name": "Find Company Recruiters",
-            "description": "Locate HR and recruitment personnel for a specific company",
-            "inputModes": [
-                "text"
-            ],
-            "outputModes": [
-                "text"
-            ]
-        },
-        {
-            "id": "outreach_request",
-            "name": "Send Outreach",
-            "description": "Send a personalized connection request",
-            "inputModes": [
-                "text"
-            ],
-            "outputModes": [
-                "text"
-            ]
+            "id": "queue_outreach",
+            "name": "Queue LinkedIn Outreach",
+            "description": "Queue connection requests and referral messages for employees at a company",
+            "inputModes": ["text"],
+            "outputModes": ["text"]
         }
     ]
 }

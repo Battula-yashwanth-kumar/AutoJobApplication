@@ -1,27 +1,58 @@
-# Node / Web dependencies
+# ── Node / Web ────────────────────────────────────────────────────────────────
 node_modules/
 dist/
 build/
 
-# Python virtual environments & caches
+# ── Python ────────────────────────────────────────────────────────────────────
 venv/
 env/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
 
-# Environment Variables & Secrets
+# ── Secrets & credentials ─────────────────────────────────────────────────────
 .env
 .env.*
 credentials.json
 token.json
 service-account.json
+*.key
+*.pem
 
-# Databases & local state
+# ── Databases & local state ───────────────────────────────────────────────────
 postgres_data/
 temp/
 tmep/
 
-# Editor / OS files
+# ── FAISS vector store (rebuild from resume — too large for git) ──────────────
+rag-resume-agent/data/faiss_index/
+
+# ── Playwright browser profiles (runtime, re-created on first run) ────────────
+rag-resume-agent/data/*_profile/
+rag-resume-agent/data/linkedin_scraper_profile/
+rag-resume-agent/data/wellfound_profile/
+rag-resume-agent/data/freshersworld_profile/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+rag-resume-agent/data/logs/
+*.log
+
+# ── Personal documents ────────────────────────────────────────────────────────
+*.pdf
+
+# ── Debug screenshots & one-off scripts ──────────────────────────────────────
+*.png
+diagnose_*.py
+test_*.py
+linkedin_login_debug.png
+
+# ── Temp planning files ───────────────────────────────────────────────────────
+implementation_plan.md
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
 .DS_Store
 .vscode/
 .idea/
+Thumbs.db

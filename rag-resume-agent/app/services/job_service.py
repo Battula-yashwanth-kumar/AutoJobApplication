@@ -19,13 +19,17 @@ def job_exists(link):
 
 # app/services/job_service.py
 def save_job(job):
-    # Ensure ID exists
-    conn=get_connection()
-    cursor=conn.cursor()
+    conn = get_connection()
+    cursor = conn.cursor()
     job_id = job.get("id", str(uuid.uuid4()))
-    cursor.execute(""" 
-    INSERT INTO jobs (id, title, company, description, link, score, matching_skills, missing_skills, query, summary, status) 
-    VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",(
+    cursor.execute("""
+    INSERT INTO jobs
+        (id, title, company, description, link, score,
+         matching_skills, missing_skills, query, summary, status,
+         apply_url, easy_apply, platform)
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON CONFLICT (link) DO NOTHING
+    """, (
         job_id,
         job["title"],
         job["company"],
@@ -36,7 +40,10 @@ def save_job(job):
         str(job.get("missing_skills", [])),
         job.get("query", ""),
         job.get("summary", ""),
-        job.get("status", "not applied")
+        job.get("status", "not applied"),
+        job.get("apply_url") or job["link"],
+        job.get("easy_apply", True),
+        job.get("platform", ""),
     ))
     conn.commit()
     return job_id

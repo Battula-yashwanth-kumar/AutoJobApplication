@@ -2,6 +2,9 @@ import { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import Chat from './components/Chat';
+import ApplicationTracker from './components/ApplicationTracker';
+import AccountManager from './components/AccountManager';
+import ApplyControl from './components/ApplyControl';
 import './index.css';
 
 function App() {
@@ -9,7 +12,6 @@ function App() {
   const [refreshKey, setRefreshKey] = useState(0);
 
   const handleJobsMatched = () => {
-    // Increment key to force Dashboard to re-fetch jobs from backend
     setRefreshKey(k => k + 1);
   };
 
@@ -20,7 +22,10 @@ function App() {
 
       {/* Main Content */}
       <div className="flex-1 overflow-y-auto">
-        <Dashboard refreshKey={refreshKey} />
+        {activeNav === 'applications' ? <ApplicationTracker /> :
+         activeNav === 'settings'     ? <AccountManager />     :
+         activeNav === 'apply'        ? <ApplyControl />        :
+         <Dashboard refreshKey={refreshKey} />}
       </div>
 
       {/* Chat Panel */}

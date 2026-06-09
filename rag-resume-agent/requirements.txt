@@ -7,6 +7,7 @@ langchain-text-splitters
 langchain-google-vertexai
 faiss-cpu
 pypdf
+docx2txt
 python-dotenv
 psycopg2-binary
 apscheduler
@@ -16,4 +17,14 @@ a2a-sdk
 google-api-python-client
 google-auth-httplib2
 google-auth-oauthlib
+httpx
+beautifulsoup4
+playwright
+playwright-stealth
+nodriver
+curl_cffi
+2captcha-python
+cryptography>=42.0.0
+anthropic>=0.40.0
+
 

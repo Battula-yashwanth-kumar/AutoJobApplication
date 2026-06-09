@@ -28,7 +28,12 @@ def get_gmail_service():
     return build('gmail','v1',credentials=creds)
 
 def sync_job_status():
-    service=get_gmail_service()
+    try:
+        service=get_gmail_service()
+    except Exception as e:
+        print(f"[EmailSync] Skipped — Gmail auth failed: {e}")
+        print("[EmailSync] Re-auth needed: delete token.json and run 'Sync Emails' from the dashboard")
+        return
     # Adding maxResults=3 to prevent Vertex AI 429 Rate Limiting crashes
     results = service.users().messages().list(userId='me',q='is:unread', maxResults=3).execute()
     message = results.get('messages',[])
