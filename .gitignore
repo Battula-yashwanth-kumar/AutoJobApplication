@@ -15,6 +15,7 @@ __pycache__/
 # ── Secrets & credentials ─────────────────────────────────────────────────────
 .env
 .env.*
+!.env.example
 credentials.json
 token.json
 service-account.json
